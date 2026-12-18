@@ -44,8 +44,9 @@ Não há banco de dados nem etapa de build: são arquivos estáticos e um único
 
 **Preenchimento assistido**
 
-- Busca automática dos dados da empresa pelo CNPJ, com três fontes em cascata: BrasilAPI v1, BrasilAPI v2 e MinhaReceita.
-- Preenchimento do endereço pelo CEP, via ViaCEP.
+- Busca automática dos dados da empresa pelo CNPJ, com três fontes em cascata: BrasilAPI, MinhaReceita e CNPJá. Cada consulta tem tempo limite de 5 segundos antes de passar para a próxima fonte.
+- O dígito verificador do CNPJ (numérico ou alfanumérico) e do CPF é conferido no próprio navegador, então um número digitado errado é apontado na hora, sem esperar a API.
+- Preenchimento do endereço e do bairro pelo CEP, via ViaCEP.
 - Máscaras de CNPJ/CPF, CEP e telefone. O campo de CNPJ aceita letras e números, compatível com o CNPJ alfanumérico.
 - Atalhos "Sou Isento" (inscrição estadual) e "Mesmo do principal" (e-mails e telefones do financeiro e da logística).
 - Campos condicionais, como "Qual Isenção?", que só aparece quando há isenção fiscal.
@@ -85,7 +86,7 @@ Não há banco de dados nem etapa de build: são arquivos estáticos e um único
   </tr>
   <tr>
     <td align="center"><b>1. Dados cadastrais</b><br>Razão social e nome fantasia preenchidos a partir do CNPJ</td>
-    <td align="center"><b>2. Localização e contato</b><br>Endereço, telefone e e-mail vindos da consulta</td>
+    <td align="center"><b>2. Localização e contato</b><br>Endereço, bairro, telefone e e-mail vindos da consulta</td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/etapa-3-financeiro-fiscal.png" alt="Etapa 3: financeiro e fiscal"></td>
@@ -141,7 +142,7 @@ Não há banco de dados nem etapa de build: são arquivos estáticos e um único
 sequenceDiagram
     actor U as Fornecedor ou cliente
     participant N as Navegador
-    participant A as BrasilAPI, MinhaReceita e ViaCEP
+    participant A as BrasilAPI, MinhaReceita, CNPJá e ViaCEP
     participant P as send_email.php
     participant S as SMTP Locaweb
     actor E as Equipe Hiperroll
@@ -171,7 +172,7 @@ Duas decisões explicam o desenho:
 | Interface | HTML5, CSS3 e JavaScript puro, sem framework e sem build |
 | Geração de PDF | [jsPDF](https://github.com/parallax/jsPDF) 2.5.1, carregado por CDN |
 | Servidor | PHP com cURL, em um único script |
-| Dados de empresas | [BrasilAPI](https://brasilapi.com.br/) e [MinhaReceita](https://minhareceita.org/) |
+| Dados de empresas | [BrasilAPI](https://brasilapi.com.br/), [MinhaReceita](https://minhareceita.org/) e [CNPJá](https://cnpja.com/) |
 | Endereços | [ViaCEP](https://viacep.com.br/) |
 | E-mail | [SMTP Locaweb](https://www.locaweb.com.br/smtp-locaweb/), API REST |
 

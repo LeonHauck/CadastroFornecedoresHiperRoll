@@ -58,21 +58,24 @@ Nesta etapa, o usuário informa o endereço, contato e representante da empresa.
 3. Cidade:
    - Informe a cidade.
 
-4. Endereço completo:
+4. Bairro:
+   - Informe o bairro, se houver.
+
+5. Endereço completo:
    - Informe o endereço completo, incluindo logradouro e número, quando houver.
 
-5. Telefone principal:
+6. Telefone principal:
    - Informe o telefone principal da empresa.
 
-6. E-mail principal:
+7. E-mail principal:
    - Informe o e-mail principal da empresa.
 
-7. Representante:
+8. Representante:
    - Informe o nome do representante da empresa, se houver.
 
 ### Observação importante
 
-- Se o CEP for encontrado automaticamente, o sistema pode preencher cidade, estado e endereço.
+- Se o CEP for encontrado automaticamente, o sistema pode preencher cidade, estado, bairro e endereço.
 - O usuário deve confirmar se esses dados estão corretos antes de avançar.
 
 ## 4. Etapa 3 – Financeiro e fiscal
